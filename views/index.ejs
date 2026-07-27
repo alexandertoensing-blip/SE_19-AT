@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https//cdn.jsdelivr.net/npm/@picocss/pico@2css/pico.min.css">
+</head>
+
+<body>
+    <main class="container">
+        <h1> Ernährungstracker</h1>
+        
+        <input type="file" id="photoInput" aceept="image/*" caputure="enviroment" hidden >
+
+        <button>Foto aufnehmen oder hochladen</button>
+
+        <h2> Meine Mahlzeiten heute</h2>
+        <ul>
+            <% mahlzeiten.forEach(function(m) { %>
+                <li><%= m.name %> - <%= m.kcal %> kcal</li>
+            <%})%> 
+        </ul>
+    </main>
+</body>
+
+</html>
