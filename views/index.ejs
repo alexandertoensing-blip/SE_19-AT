@@ -4,9 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="https//cdn.jsdelivr.net/npm/@picocss/pico@2css/pico.min.css">
-</head>
+    <title>Kalorientracker</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
 
 <body>
     <main class="container">
@@ -22,6 +21,17 @@
                 <li><%= m.name %> - <%= m.kcal %> kcal</li>
             <%})%> 
         </ul>
+
+        <p>Gesamt: <%= gesamt %> kcal</p>
+
+        <form action="/hinzufuegen" method="post">
+            <input type="text" name="name" placeholder="Was hast du gegessen?" required>
+
+            <input type="number" name="kcal" placeholder="Kalorien" required>
+
+            <button type="submit">Hinzufügen</button> 
+
+        </form> 
     </main>
 </body>
 
