@@ -1,5 +1,11 @@
+require("dotenv").config();
+const mongoose = require("mongoose");
 const express = require("express");
 const app = express();
+
+mongoose.connect(process.env.MONGODB_URI)
+    .then(() => console.log("Mit MongoDB verbunden"))
+    .catch((err) => console.error("DB-Fehler:", err));
 
 app.set("view engine", "ejs");
 app.use(express.urlencoded({ extended: true,}));
