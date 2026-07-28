@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kalorientracker</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
-
+</head>
 <body>
     <main class="container">
         <h1> Ernährungstracker</h1>
@@ -18,8 +18,15 @@
         <h2> Meine Mahlzeiten heute</h2>
         <ul>
             <% mahlzeiten.forEach(function(m) { %>
-                <li><%= m.name %> - <%= m.kcal %> kcal</li>
-            <%})%> 
+                <li>
+                <%= m.name %> - <%= m.kcal %> kcal
+                <form action="/loeschen/<%= m._id %>" method="post" style="display:inline">
+                    <button type="submit">Löschen</button>
+                </form>
+
+                </li>
+            <% })%> 
+
         </ul>
 
         <p>Gesamt: <%= gesamt %> kcal</p>

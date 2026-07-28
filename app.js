@@ -7,16 +7,17 @@ mongoose.connect(process.env.MONGODB_URI)
     .then(() => console.log("Mit MongoDB verbunden"))
     .catch((err) => console.error("DB-Fehler:", err));
 
+const mahlzeitSchema = new mongoose.Schema({
+    name: String,
+    kcal: Number,
+});
+const Mahlzeit = mongoose.model("Mahlzeit", mahlzeitSchema)
+
 app.set("view engine", "ejs");
 app.use(express.urlencoded({ extended: true,}));
 
-let mahlzeiten = [
-        { name: "Hafferflocken mit Banane", kcal:350},
-        { name: "Hänchen mit Reis", kcal: 600},
-    ];
-
-
-app.get("/", (req, res) => {
+app.get("/", async (req, res) => {
+    const mahlzeiten =await Mahlzeit.find();
     let gesamt = 0;
     mahlzeiten.forEach(function (m) {
         gesamt += m.kcal;
@@ -24,12 +25,16 @@ app.get("/", (req, res) => {
     res.render("index", { mahlzeiten, gesamt });
 });
 
-app.post("/hinzufuegen", (req, res) => {
-    const neueMahlzeit = {
-        name: req.body.name,
-        kcal: Number(req.body.kcal),
-    };
-    mahlzeiten.push(neueMahlzeit);
+app.post("/hinzufuegen", async (req, res) => {
+  await Mahlzeit.create({
+    name: req.body.name,
+    kcal: Number(req.body.kcal),
+  });
+  res.redirect("/");
+});
+
+app.post("/loeschen/:id", async (req, res) => {
+    await Mahlzeit.findByIdAndDelete(req.params.id);
     res.redirect("/");
 });
 
