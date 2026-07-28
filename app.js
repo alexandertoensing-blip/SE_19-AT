@@ -39,6 +39,6 @@ app.post("/loeschen/:id", async (req, res) => {
 });
 
 const PORT = process.env.Port || 3000; 
-app.listen(Port,() => {
+app.listen(PORT, () => {
     console.log("Server läuft auf auf Port" + PORT);
 });
