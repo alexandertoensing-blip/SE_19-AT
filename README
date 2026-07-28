@@ -1,0 +1,37 @@
+# Calorie Tracker
+
+A small web app to log meals with their calories and see the daily total.
+
+## Features
+
+- Add meals with a name and calories
+- Show all meals of the day as a list
+- Automatically calculate total calories
+- Delete individual meals
+- Data stored in a MongoDB database
+
+## Tech Stack
+
+- Node.js with Express (backend)
+- EJS (server-side rendering)
+- HTML and CSS with Pico (frontend)
+- MongoDB with Mongoose (database)
+
+## Run Locally
+
+1. Clone the repository and go into the folder
+2. Install the dependencies:
+markdown
+npm install
+
+3. Create a `.env` file with your database connection string:
+MONGODB_URI=your-mongodb-connection-string
+
+4. Start the server:
+node app.js
+
+5. Open in your browser: http://localhost:3000
+
+## Planned
+
+- Upload a photo of a meal and estimate its calories using AI
