@@ -38,7 +38,7 @@ app.post("/loeschen/:id", async (req, res) => {
     res.redirect("/");
 });
 
-app.listen(3000,() => {
-    console.log("Server läuft auf http://localhost:3000");
-
+const PORT = process.env.Port || 3000; 
+app.listen(Port,() => {
+    console.log("Server läuft auf auf Port" + PORT);
 });
